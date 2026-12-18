@@ -1,0 +1,1 @@
+All i want to do is be able to code with out using AI. for this simple tik tak to game. ill allow my self to use my c++ book and google schoolar. I just want to be more familiar with this side of engineering.
