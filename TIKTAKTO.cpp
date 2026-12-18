@@ -1,8 +1,13 @@
 #include <iostream>
+#include <vector>
+
+using std::vector;
 
 int main(){
 
     int space;
+    bool win = false;
+    
 
     const int A1 = 1;
     const int A2 = 2;
@@ -14,11 +19,62 @@ int main(){
 
     const int C1 = 7;
     const int C2 = 8;
-    const int C3 = 9;
+    const int C3 = 9; 
 
-    std::cout << "Pick A Space" << std::endl;
+    vector<int> win1 = {A1, A2, A3}; //vertical win
+    vector<int> win2 = {B1, B2, B3};
+    vector<int> win3 = {C1, C2, C3};
 
-    std::cin >> space;
+    vector<int> win4 = {A1, B1, C1}; //horizontal win
+    vector<int> win5 = {A2, B2, C2};
+    vector<int> win6 = {A3, B3, C3};
+
+    vector<int> win7 = {A1, B2, C3}; //Diagonal win
+    vector<int> win8 = {A3, B2, C1};
+
+    vector<vector<int>> winVec = {win1, win2, win3, win4, win5, win6, win7, win8};
+
+
+    vector<int> user1;
+    vector<int> user2;
+    vector<int> pickedNum;
+
+    while (win == false) { 
+
+        
+            std::cout << "_ _ _ _ _ _ _" << std::endl;
+            std::cout << "| 1 | 4 | 7 |" << std::endl;
+            std::cout << "| 2 | 5 | 8 |" << std::endl;
+            std::cout << "| 3 | 6 | 9 |" << std::endl;
+            std::cout << "_ _ _ _ _ _ _" << std::endl;
+
+            for (int i = 1; i < 10; i++) {  //maximum of 9 turns for the game and decides which user is picking a space
+                if (i % 2 == 0){
+                    std::cout << "User2 pick A Space" << std::endl;
+                    std::cin >> space;
+                    //checks if the space has already been picked by either user
+                    user2.push_back(space); //fills user2
+                    vector<int> pickedNum = user2; //fills picked num w/usr2 values
+                }
+                else {
+                    std::cout << "User1 pick A Space" << std::endl;
+                    std::cin >> space;
+                    //checks if the space has already been picked by either user
+                    user1.push_back(space); //fills user1
+                    vector<int> pickedNum = user1; //fills picked num w/usr1 values
+                }
+            }
+
+                //i think i need to make a for loop to check the user vector with each winVec to see if there is at least 1 match
+            if (user1 == winVec || user2 == winVec) { //checks if either user has won
+                std::cout << "WINNER" << std::endl;
+                win = true;
+            }
+           
+    }
+
+        
+        std::cout << "DONE" << std::endl;
 
 
 
